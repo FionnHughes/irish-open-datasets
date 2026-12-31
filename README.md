@@ -12,13 +12,13 @@ Each dataset is free on Kaggle. Scripts are here if you want to run your own upd
 
 ## About
 
-First-year Computer Science student based in Dublin. I build datasets from Irish and European government sources that are publicly available but poorly accessible — scattered across PDFs, messy Excel files, or buried behind pagination with no bulk download.
+Second-year Computer Science student at UCD, based in Dublin. I build datasets from Irish and European government sources that are publicly available but poorly accessible — scattered across PDFs, messy Excel files, or buried behind pagination with no bulk download.
 
 Everything is cleaned and analysis-ready. Scripts are here if you want to run your own updates.
 
 ## Updates
 
-Every dataset stays current automatically. GitHub Actions runs each scraper on a cron, pushes the fresh data to both Kaggle and Hugging Face, and the analysis notebooks pick it up on their next scheduled rerun. No manual touching.
+Every dataset stays current automatically. A cron job on my own Linux server runs each scraper, pushes the fresh data to both Kaggle and Hugging Face, and the analysis notebooks pick it up on their next scheduled rerun. The jobs originally ran on GitHub Actions, and those workflows are still in the repo.
 
 - Property Price Register: 1st of each month, 03:00 UTC
 - EU Weekly Oil Bulletin: every Wednesday, 14:00 UTC
@@ -29,7 +29,7 @@ Every dataset stays current automatically. GitHub Actions runs each scraper on a
 ```
 datasets/          - one folder per dataset, script + README + kaggle metadata
 notebooks/         - analysis notebooks (one per dataset)
-.github/workflows/ - cron jobs that scrape and publish
+.github/workflows/ - the original GitHub Actions jobs, now replaced by the server
 ```
 
 ## Licence
