@@ -60,7 +60,7 @@ Scraped from SEAI's National BER Research Tool: https://ndber.seai.ie/BERResearc
 
 Heads up on timing: the Irish BER scale changes on 24 May 2026, going from the current 15-point system (A1, A2, B1 ...) to flat A-G plus a new A0 grade for zero-emission homes. This dataset is the old version, captured right before SEAI swaps it out.
 
-Updated monthly by a cron job on my own server. Source code: https://github.com/FionnHughes/irish-open-datasets
+Updated monthly by a scheduled job on my own Linux server. Source code: https://github.com/FionnHughes/irish-open-datasets
 
 ## Licence
 

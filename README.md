@@ -18,7 +18,7 @@ Everything is cleaned and analysis-ready. Scripts are here if you want to run yo
 
 ## Updates
 
-Every dataset stays current automatically. A cron job on my own Linux server runs each scraper, pushes the fresh data to both Kaggle and Hugging Face, and the analysis notebooks pick it up on their next scheduled rerun. The jobs originally ran on GitHub Actions, and those workflows are still in the repo.
+Every dataset stays current automatically. Scheduled jobs on my own Linux server run each scraper and push the fresh data to both Kaggle and Hugging Face, and the analysis notebooks pick it up on their next scheduled rerun. The jobs originally ran on GitHub Actions, and those workflows are still in the repo.
 
 - Property Price Register: 1st of each month, 03:00 UTC
 - EU Weekly Oil Bulletin: every Wednesday, 14:00 UTC
