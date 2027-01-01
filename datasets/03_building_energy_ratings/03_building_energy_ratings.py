@@ -101,14 +101,15 @@ def extract_and_parse(zip_bytes):
 
             # ber file is tab-separated, latin-1 encoded
             # quoting=3 (QUOTE_NONE) - address fields contain stray quotes that confuse pandas
-            # on_bad_lines='skip' drops any rare malformed row instead of crashing
-            df = pd.read_csv(
-                f,
-                sep="\t",
-                encoding="latin-1",
-                quoting=3,
-                on_bad_lines="skip",
-            )
+            options = {"sep": "\t", "encoding": "latin-1", "quoting": 3}
+            names = pd.read_csv(f, nrows=0, **options).columns
+
+            # 25 columns at a time, reading them all at once needs more memory than my server has
+            parts = []
+            for i in range(0, len(names), 25):
+                f.seek(0)
+                parts.append(clean(pd.read_csv(f, usecols=names[i:i + 25], **options)))
+            df = pd.concat(parts, axis=1)
             print(f"  parsed - {len(df):,} rows, {len(df.columns)} columns")
             return df
 
@@ -117,9 +118,9 @@ def clean(df):
     # column names to lowercase snake_case
     df.columns = [c.strip().lower().replace(" ", "_") for c in df.columns]
 
-    # strip whitespace from string columns
+    # strip whitespace from string columns, category stores each repeated value once
     for col in df.select_dtypes(include=["object", "string"]).columns:
-        df[col] = df[col].astype(str).str.strip()
+        df[col] = df[col].astype(str).str.strip().astype("category")
 
     return df
 
@@ -134,8 +135,6 @@ def main():
     if df is None:
         print("zip was empty")
         return
-
-    df = clean(df)
 
     print(f"\ntotal rows: {len(df):,}")
     print(f"columns ({len(df.columns)}): {list(df.columns)[:10]}{' ...' if len(df.columns) > 10 else ''}")

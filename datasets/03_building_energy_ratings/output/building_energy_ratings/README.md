@@ -17,7 +17,7 @@ pretty_name: Irish Building Energy Ratings
 
 # Irish Building Energy Ratings (BER)
 
-Every BER cert ever issued in Ireland. About 1.4 million homes, 211 fields per cert: A-G rating, kWh/m²/yr, what fuel they burn, wall U-values, floor area, the lot.
+Every BER cert ever issued in Ireland. About 1.4 million homes, 252 fields per cert: A-G rating, kWh/m²/yr, what fuel they burn, wall U-values, floor area, the lot.
 
 ## Why this dataset exists
 
@@ -40,12 +40,12 @@ SEAI hides this data behind an ASP.NET form button on their BER Research Tool. C
 | dateofassessment | When the BER assessment was done |
 | structuretype | Cavity wall, solid, timber frame, etc. |
 
-The other 199 columns are mostly U-values, boiler details and mechanical stuff. Full schema is in the parquet file's metadata.
+The other 240 columns are mostly U-values, boiler details and mechanical stuff. Full schema is in the parquet file's metadata.
 
 ## Files
 
-- `building_energy_ratings.csv` (1.3 GB) - flat UTF-8 CSV with snake_case columns
-- `building_energy_ratings.parquet` (240 MB) - same data, much faster to load
+- `building_energy_ratings.csv` (1.5 GB) - flat UTF-8 CSV with snake_case columns
+- `building_energy_ratings.parquet` (200 MB) - same data, much faster to load
 
 ## Usage
 
@@ -58,7 +58,7 @@ df = pd.read_parquet("hf://datasets/FionnHughes/irish-building-energy-ratings/bu
 
 Scraped from SEAI's National BER Research Tool: https://ndber.seai.ie/BERResearchTool/ber/search.aspx
 
-Heads up on timing: the Irish BER scale changes on 24 May 2026, going from the current 15-point system (A1, A2, B1 ...) to flat A-G plus a new A0 grade for zero-emission homes. This dataset is the old version, captured right before SEAI swaps it out.
+Heads up on the scale: the Irish BER scale changed on 24 May 2026, going from the 15-point system (A1, A2, B1 ...) to flat A-G plus a new A0 grade for zero-emission homes. This dataset has certs from before and after, so `energyrating` mixes both scales.
 
 Updated monthly by a scheduled job on my own Linux server. Source code: https://github.com/FionnHughes/irish-open-datasets
 
